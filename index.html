@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8dce9">
+<title>Sebuah Surat Kecil ♡</title>
+<style>
+:root{--pink:#f5b9d1;--pink2:#ffe8f0;--blue:#b9dff0;--ink:#65445f;--white:#fffafd;--shadow:0 16px 42px #855b7830}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(135deg,#fff0f5,#eaf7ff);min-height:100vh;overflow-x:hidden}button,input{font:inherit}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.hearts span{position:absolute;color:#ee91b755;font-size:clamp(16px,3vw,30px);animation:float 9s ease-in-out infinite}.hearts span:nth-child(1){left:5%;top:12%}.hearts span:nth-child(2){left:87%;top:20%;animation-delay:-2s}.hearts span:nth-child(3){left:14%;top:77%;animation-delay:-4s}.hearts span:nth-child(4){left:76%;top:72%;animation-delay:-1s}.hearts span:nth-child(5){left:49%;top:8%;animation-delay:-5s}.hearts span:nth-child(6){left:56%;top:88%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(9deg)}}
+.page{display:none;position:relative;z-index:1;min-height:100vh;padding:34px 18px}.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:clamp(28px,6vw,43px);font-weight:normal;text-align:center;margin:0 0 8px;color:#a95d8b}.sub{text-align:center;color:#99758f;margin:0 0 35px;font-size:15px}
+.key-area{position:absolute;right:17px;top:17px}.key{border:1px solid #e6a8c4;background:#fff9fc;color:#b85f91;border-radius:50%;width:48px;height:48px;font-size:23px;box-shadow:0 5px 16px #a95d8b20;opacity:0;pointer-events:none;transition:.3s;cursor:pointer}.key.visible{opacity:1;pointer-events:auto}
+.envelopes{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,30px);width:min(700px,100%);min-height:190px}
+.envelope{width:clamp(90px,25vw,180px);height:clamp(95px,26vw,140px);position:relative;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 10px 12px #9b698325);transition:opacity .55s,transform .6s,width .5s,height .5s}
+.env-body{position:absolute;inset:16% 0 0;border:1px solid #e4a5bf;border-radius:7px;background:linear-gradient(145deg,#fffafd,#f8cfe0)}
+.env-flap{position:absolute;top:16%;left:0;width:100%;height:64%;background:#f4bdd4;clip-path:polygon(0 0,100% 0,50% 65%);z-index:2;transition:transform .5s}
+.envelope:nth-child(2) .env-flap{background:#c9e6f3}.envelope:nth-child(3) .env-flap{background:#f7d8e6}
+.env-fold{position:absolute;inset:38% 0 0;z-index:1;background:linear-gradient(32deg,transparent 49%,#df9fba 50%,transparent 51%),linear-gradient(-32deg,transparent 49%,#df9fba 50%,transparent 51%)}
+.seal{position:absolute;z-index:3;top:52%;left:50%;transform:translate(-50%,-50%);background:#d976a5;color:white;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.envelope.gone{opacity:0;transform:scale(.3) translateY(-35px);pointer-events:none;width:0;min-width:0;margin:0;padding:0}
+.envelope.final{transform:scale(1.12);z-index:3}.envelope.final .env-flap{transform:rotateX(180deg);transform-origin:top}
+.note{margin-top:30px;color:#a27e98;font-size:14px;text-align:center}
+.letter{display:none;width:min(430px,94vw);margin-top:24px;animation:appear .6s ease both}.letter.show{display:block}
+.paper{position:relative;padding:28px 25px 24px 48px;background:repeating-linear-gradient(#fffdfd 0 31px,#e8eaf4 32px);border:1px solid #ebc4d5;border-radius:12px;box-shadow:var(--shadow)}
+.paper:before{content:"";position:absolute;left:35px;top:0;bottom:0;border-left:1px solid #efb5c9}
+.paper h2{text-align:center;font-weight:normal;font-size:22px;margin:0 0 14px}.paper p{text-align:center;line-height:1.6;margin:0 0 17px}
+input{width:100%;padding:12px;border:1px solid #e7b5ca;border-radius:9px;background:#fffafd;color:var(--ink);outline:none}input:focus{border-color:#9fcfe3;box-shadow:0 0 0 3px #bde2f355}
+.action{display:block;width:100%;border:0;border-radius:10px;padding:12px;margin-top:10px;background:linear-gradient(100deg,#e99cbe,#a9d8ec);color:#fff;cursor:pointer;box-shadow:0 5px 14px #b46c9530;transition:transform .2s,filter .2s}.action:active,.choice:active{transform:scale(.97)}
+.error{min-height:19px;color:#bd668a;text-align:center;font:12px Arial;margin-top:8px}
+#beach{padding:0;justify-content:center;overflow:hidden;background:#9bd4ef}
+.beach-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.beach-content{position:relative;z-index:2;width:min(800px,94%);text-align:center;padding:35px 12px}
+.beach-content h1{color:#fff7ff;text-shadow:0 3px 12px #4c6f9d99}.beach-content .sub{color:#fff;font-size:15px;text-shadow:0 2px 8px #466e91}
+.islands{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.5vw,20px);max-width:680px;margin:0 auto}
+.island{border:1px solid #ffffffc9;background:#fff1f8d9;backdrop-filter:blur(8px);border-radius:24px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#82516e;box-shadow:0 12px 30px #3e66832c;cursor:pointer;transition:transform .35s,background .35s}.island:hover{transform:translateY(-7px) rotate(-2deg);background:#fff}
+.emoji{font-family:system-ui;font-size:clamp(33px,7vw,56px);line-height:1}.num{font:12px Arial;letter-spacing:1px;color:#b15e8b}.iname{font-size:clamp(10px,2.5vw,14px)}
+.modal{display:none;position:fixed;z-index:8;inset:0;background:#34445f77;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}
+.modal-card{width:min(440px,100%);border:1px solid white;border-radius:20px;padding:30px 25px;background:linear-gradient(145deg,#fff9fc,#fce2ed);box-shadow:0 24px 70px #384b683d;animation:appear .35s ease both;position:relative}
+.modal-card .heart{text-align:center;color:#d779a7;font-size:25px;margin-bottom:12px}.modal-card p{text-align:center;font-size:18px;line-height:1.75;margin:0}
+.close{display:block;margin:22px auto 0;border:1px solid #e4b1c8;background:#fff8fc;color:#a65d86;border-radius:22px;padding:9px 24px;cursor:pointer}
+.quiz-trigger{display:none;margin:23px auto 0;border:1px solid #fff;background:#fff0f7;color:#9c4e7b;border-radius:18px;padding:14px 22px;box-shadow:var(--shadow);font-size:16px;cursor:pointer;animation:appear .5s ease both}.quiz-trigger.show{display:block}
+.quiz-card h2{text-align:center;font-size:22px;font-weight:normal;margin:0 0 22px}.weapon{font-size:38px;text-align:center;margin-bottom:8px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid #e8aac5;background:#fff7fb;border-radius:12px;padding:13px 8px;color:#895170;cursor:pointer;transition:transform .2s,background .2s}.choice:hover{background:#f8d7e7}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:500px){.page{padding:28px 13px}.envelopes{gap:4px;min-height:140px}.envelope{height:105px}.paper{padding-left:42px}.islands{gap:7px}.island{border-radius:17px}.beach-content{padding:22px 6px}.answers{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♡</span></div>
+
+<main id="letters" class="page active">
+ <div class="key-area"><button class="key" id="key" title="Petunjuk password" aria-label="Petunjuk password">🔑</button></div>
+ <h1>Sebuah surat kecil ♡</h1><p class="sub">Untuk seseorang yang ingin kusampaikan sesuatu.</p>
+ <div class="envelopes" id="envelopes">
+  <button class="envelope" aria-label="Amplop pertama"><span class="env-body"></span><span class="env-flap"></span><span class="env-fold"></span><span class="seal">♥</span></button>
+  <button class="envelope" aria-label="Amplop kedua"><span class="env-body"></span><span class="env-flap"></span><span class="env-fold"></span><span class="seal">♥</span></button>
+  <button class="envelope" aria-label="Amplop ketiga"><span class="env-body"></span><span class="env-flap"></span><span class="env-fold"></span><span class="seal">♥</span></button>
+ </div>
+ <p class="note" id="note">Pilih amplop satu per satu ♡</p>
+ <section class="letter" id="letter"><div class="paper">
+  <h2>Surat untukmu ♡</h2><p>Minta password-nya ke speed</p>
+  <input id="pass" type="password" placeholder="Masukkan password..." autocomplete="off">
+  <button class="action" id="unlock">Buka surat</button><div class="error" id="error"></div>
+ </div></section>
+</main>
+
+<main id="beach" class="page">
+<svg class="beach-scene" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#75b9ed"/><stop offset=".62" stop-color="#f8c9e0"/><stop offset="1" stop-color="#ffe4d5"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#4cadd0"/><stop offset="1" stop-color="#b5e5e9"/></linearGradient>
+  <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffe1ce"/><stop offset="1" stop-color="#f4bcae"/></linearGradient>
+ </defs>
+ <rect width="1440" height="1000" fill="url(#sky)"/>
+ <circle cx="1120" cy="170" r="75" fill="#fff1ce" opacity=".9"/>
+ <g fill="#fff" opacity=".7"><ellipse cx="250" cy="190" rx="120" ry="28"/><ellipse cx="300" cy="170" rx="65" ry="35"/><ellipse cx="780" cy="260" rx="100" ry="22"/><ellipse cx="840" cy="240" rx="55" ry="32"/></g>
+ <path d="M0 425 Q160 350 330 430 T680 420 T1040 410 T1440 430 V690 H0Z" fill="#6ba6c2" opacity=".7"/>
+ <rect y="450" width="1440" height="280" fill="url(#sea)"/>
+ <g fill="none" stroke="#e9fbff" stroke-width="8" opacity=".7"><path d="M0 510 Q150 480 300 510 T600 510 T900 510 T1200 510 T1500 510"/><path d="M-50 600 Q120 570 290 600 T630 600 T970 600 T1310 600"/><path d="M0 680 Q160 650 320 680 T640 680 T960 680 T1280 680"/></g>
+ <path d="M0 690 Q220 650 420 710 T820 700 T1200 690 T1440 720 V1000 H0Z" fill="url(#sand)"/>
+ <path d="M0 740 Q200 700 390 750 T800 750 T1200 740 T1440 760" fill="none" stroke="#fff4e8" stroke-width="24" opacity=".85"/>
+ <g stroke="#416d70" stroke-width="20" fill="none" stroke-linecap="round"><path d="M115 700 Q100 450 175 190"/></g>
+ <g fill="#4d9a83"><path d="M175 205 Q30 70 0 130 Q100 125 175 205 Q105 40 170 35 Q180 115 175 205 Q230 35 300 80 Q230 120 175 205 Q330 125 350 200 Q260 170 175 205"/></g>
+ <g fill="#f7b8d2" opacity=".8"><circle cx="460" cy="850" r="9"/><circle cx="480" cy="870" r="7"/><circle cx="1210" cy="880" r="9"/><circle cx="1240" cy="860" r="7"/></g>
+ <g fill="#fff" opacity=".6"><path d="M600 120 q12 -24 24 0 q-12 24 -24 0"/><path d="M900 340 q12 -24 24 0 q-12 24 -24 0"/></g>
+</svg>
+<div class="beach-content"><h1>Di tepi pantai ini, ada cerita ♡</h1><p class="sub">Pilih satu per satu untuk membuka pesannya.</p>
+ <div class="islands">
+  <button class="island" data-i="0"><span class="emoji">🥥</span><span class="num">01</span><span class="iname">Kelapa</span></button>
+  <button class="island" data-i="1"><span class="emoji">☀️</span><span class="num">02</span><span class="iname">Matahari</span></button>
+  <button class="island" data-i="2"><span class="emoji">⭐</span><span class="num">03</span><span class="iname">Bintang laut</span></button>
+  <button class="island" data-i="3"><span class="emoji">❤️</span><span class="num">04</span><span class="iname">Hati</span></button>
+ </div>
+ <button class="quiz-trigger" id="quizTrigger">🔫 Buka pertanyaan terakhir</button>
+</div>
+</main>
+<div class="modal" id="messageModal" role="dialog" aria-modal="true"><div class="modal-card"><div class="heart">♡</div><p id="message"></p><button class="close" id="closeMessage">Tutup</button></div></div>
+<div class="modal" id="quizModal" role="dialog" aria-modal="true"><div class="modal-card quiz-card"><div class="weapon">🔫</div><h2>apakah aku mau jadi cewenya speed?</h2><div class="answers">
+ <button class="choice" data-answer="mauu bangettt">a : mauu bangettt</button>
+ <button class="choice" data-answer="jawaban a">b : jawaban a</button>
+ <button class="choice" data-answer="jawaban b">c : jawaban b</button>
+ <button class="choice" data-answer="jawaban c">d : jawaban c</button>
+ </div><p id="answerResult" style="margin-top:18px;font-size:15px"></p><button class="close" id="closeQuiz">Tutup</button></div></div>
+<script>
+const envelopes=[...document.querySelectorAll('.envelope')], letter=document.getElementById('letter'), note=document.getElementById('note'), key=document.getElementById('key');
+let removed=0, letterReady=false, heartSeen=false;
+envelopes.forEach((env)=>{
+ env.addEventListener('click',()=>{
+  if(env.classList.contains('gone')) return;
+  removed++;
+  if(removed<3){env.classList.add('gone');note.textContent='Satu amplop lagi... ♡';}
+  else{
+   env.classList.add('final');env.querySelector('.env-flap').style.transform='rotateX(180deg)';
+   note.textContent='Ada satu surat untukmu ♡';
+   letter.classList.add('show');letterReady=true;key.classList.add('visible');
+   setTimeout(()=>document.getElementById('pass').focus(),500);
+  }
+ });
+});
+key.addEventListener('click',()=>{if(letterReady)alert('Password-nya: Speed have crush on you');});
+function unlock(){
+ if(document.getElementById('pass').value==='Speed have crush on you'){
+  document.getElementById('letters').classList.remove('active');document.getElementById('beach').classList.add('active');window.scrollTo(0,0);
+ }else document.getElementById('error').textContent='Password belum tepat. Coba tanyakan lagi ke Speed.';
+}
+document.getElementById('unlock').addEventListener('click',unlock);
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+const messages=[
+'kenapa semua ini dibuat? karena orang yang buat pingin confess cuma ga mau lewat wa karena ga seru',
+'sebenarnya orang yang buat ini pingin ngomong empat mata, tapi kamu susah banget diajak ketemu',
+'jadi, dengan dibuatnya hal ini, Orang yang buat ini pingin nyatain, kalau Aku suka kamu',
+'Berharap apa? aku nembak? yakali aku nembak disini, tunggu tanggal mainnya, Speed Bukan cowo biasa, tunggu tanggal mainnya ya'
+];
+const messageModal=document.getElementById('messageModal');
+document.querySelectorAll('.island').forEach(btn=>btn.addEventListener('click',()=>{
+ const i=Number(btn.dataset.i);document.getElementById('message').textContent=messages[i];messageModal.classList.add('show');
+ if(i===3){heartSeen=true;document.getElementById('quizTrigger').classList.add('show');}
+}));
+function closeMessage(){messageModal.classList.remove('show')}
+document.getElementById('closeMessage').addEventListener('click',closeMessage);
+messageModal.addEventListener('click',e=>{if(e.target===messageModal)closeMessage()});
+const quizModal=document.getElementById('quizModal');
+document.getElementById('quizTrigger').addEventListener('click',()=>{if(heartSeen)quizModal.classList.add('show')});
+document.getElementById('closeQuiz').addEventListener('click',()=>quizModal.classList.remove('show'));
+quizModal.addEventListener('click',e=>{if(e.target===quizModal)quizModal.classList.remove('show')});
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+ document.getElementById('answerResult').textContent='Jawaban kamu: '+btn.dataset.answer+' ♡';
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMessage();quizModal.classList.remove('show')}});
+</script>
+</body></html>
